@@ -5,17 +5,17 @@ on:
     tags:
       - '*'
     branches:
-      - 'dotnet10'
+      - 'dotnet11'
   pull_request:
     branches:
-      - 'dotnet10'
+      - 'dotnet11'
 
 jobs:
   build:
     continue-on-error: true
     strategy:
       matrix:
-        dotnet_version: [ 8, 9, 10 ]
+        dotnet_version: [ 8, 9, 10, 11 ]
         msbuild_target: [ x64, x86, ARM64 ]
         include:
           - msbuild_target: x64
@@ -45,7 +45,7 @@ jobs:
         with:
           dotnet-version: |
             ${{ matrix.dotnet_version }}.0.x
-            10.0.x
+            11.0.x
 
       # Build libwebp
       # mkdir libwebp\\${{ matrix.msbuild_target }}build
